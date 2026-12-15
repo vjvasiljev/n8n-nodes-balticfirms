@@ -1,0 +1,18 @@
+{
+	"node": "n8n-nodes-balticfirms.balticFirms",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Data & Storage", "Sales"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://www.balticfirms.eu/en/developers"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://www.balticfirms.eu/en/developers"
+			}
+		]
+	}
+}
