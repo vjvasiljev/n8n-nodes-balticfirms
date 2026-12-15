@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-balticfirms",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "n8n community node for Baltic Firms: search and read company data from the business registers of Lithuania, Latvia and Estonia",
   "license": "MIT",
   "homepage": "https://www.balticfirms.eu/en/developers",
@@ -54,5 +54,8 @@
   },
   "peerDependencies": {
     "n8n-workflow": "*"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
