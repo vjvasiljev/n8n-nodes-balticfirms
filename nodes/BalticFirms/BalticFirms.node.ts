@@ -10,7 +10,8 @@ export class BalticFirms implements INodeType {
 			dark: 'file:../../icons/balticfirms.dark.svg',
 		},
 		group: ['input'],
-		version: 1,
+		version: [1, 1.1],
+		defaultVersion: 1.1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description:
 			'Search and read company data from the business registers of Lithuania, Latvia and Estonia',

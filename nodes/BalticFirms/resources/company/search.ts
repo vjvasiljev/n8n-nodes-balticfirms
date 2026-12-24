@@ -1,4 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
+import { allCompanies } from './output';
 
 const showOnlyForCompanySearch = {
 	operation: ['search'],
@@ -13,7 +14,8 @@ export const companySearchDescription: INodeProperties[] = [
 		displayOptions: { show: showOnlyForCompanySearch },
 		default: '',
 		placeholder: 'e.g. Telia',
-		description: 'Company name, registration code or VAT code. Leave empty to list by filters only.',
+		description:
+			'Company name, registration code or VAT code. Leave empty to list by filters only.',
 		routing: {
 			send: {
 				type: 'query',
@@ -42,10 +44,22 @@ export const companySearchDescription: INodeProperties[] = [
 		},
 	},
 	{
+		displayName: 'Return All',
+		name: 'returnAll',
+		type: 'boolean',
+		displayOptions: { show: showOnlyForCompanySearch },
+		default: false,
+		description: 'Whether to return all results or only up to a given limit',
+		routing: {
+			send: { paginate: '={{ $value }}' },
+			operations: { pagination: allCompanies },
+		},
+	},
+	{
 		displayName: 'Limit',
 		name: 'limit',
 		type: 'number',
-		displayOptions: { show: showOnlyForCompanySearch },
+		displayOptions: { show: { ...showOnlyForCompanySearch, returnAll: [false] } },
 		typeOptions: {
 			minValue: 1,
 			maxValue: 50,
@@ -91,7 +105,9 @@ export const companySearchDescription: INodeProperties[] = [
 				type: 'boolean',
 				default: true,
 				description: 'Whether to return only companies with a VAT code',
-				routing: { send: { type: 'query', property: 'has_vat', value: '={{ $value || undefined }}' } },
+				routing: {
+					send: { type: 'query', property: 'has_vat', value: '={{ $value || undefined }}' },
+				},
 			},
 			{
 				displayName: 'Has Website',
