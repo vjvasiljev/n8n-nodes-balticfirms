@@ -1,5 +1,6 @@
 import type { INodeProperties } from 'n8n-workflow';
 import { companyGetDescription } from './get';
+import { companyItems, companyOutputDescription } from './output';
 import { companySearchDescription } from './search';
 
 const showOnlyForCompany = {
@@ -20,34 +21,27 @@ export const companyDescription: INodeProperties[] = [
 				name: 'Get',
 				value: 'get',
 				action: 'Get a company',
-				description: 'Get one company by country and registration code',
+				description: 'Retrieve a company by country and registration code',
 				routing: {
 					request: {
 						method: 'GET',
 						url: '=/companies/{{ toPathSegment($parameter.country) }}/{{ toPathSegment($parameter.code) }}',
 					},
+					output: { postReceive: [companyItems] },
 				},
 			},
 			{
-				name: 'Search',
-				value: 'search',
-				action: 'Search companies',
-				description: 'Search companies by name, registration code or VAT code, with filters',
+				name: 'Get Many',
+				value: 'search', // kept from 0.1.0, saved workflows use it
+				action: 'Get many companies',
+				description:
+					'Retrieve a list of companies: search by name, registration code or VAT code, with filters',
 				routing: {
 					request: {
 						method: 'GET',
 						url: '/companies',
 					},
-					output: {
-						postReceive: [
-							{
-								type: 'rootProperty',
-								properties: {
-									property: 'data',
-								},
-							},
-						],
-					},
+					output: { postReceive: [companyItems] },
 				},
 			},
 		],
@@ -55,4 +49,5 @@ export const companyDescription: INodeProperties[] = [
 	},
 	...companyGetDescription,
 	...companySearchDescription,
+	...companyOutputDescription,
 ];
